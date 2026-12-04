@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-cyan: #12BBD6;
+  --color-on-brand-cyan: #17243B;
+  --color-brand-cyan-dark: #006878;
+  --color-brand-purple: #8739D4;
+  --color-on-brand-purple: #FFFFFF;
+  --color-deep-navy: #17243B;
+  --color-on-deep-navy: #FFFFFF;
+  --color-soft-bg: #F7FAFC;
+  --color-surface-white: #FFFFFF;
+  --color-muted-text: #525F78;
+  --color-light-cyan: #EAF9FC;
+  --color-on-light-cyan: #17243B;
+  --color-light-lavender: #F4EDFC;
+  --color-on-light-lavender: #17243B;
+  --color-border-subtle: #E8EDF3;
+  --color-success: #0D7A5F;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E6F7F2;
+  --color-on-success-container: #064E3B;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFEDEA;
+  --color-on-error-container: #690005;
+  --color-warning-container: #FFF8EB;
+  --color-on-warning-container: #7A4F01;
+
+  --font-display: var(--font-crimson-pro), Georgia, serif;
+  --font-headline: var(--font-crimson-pro), Georgia, serif;
+  --font-title: var(--font-commissioner), system-ui, sans-serif;
+  --font-body: var(--font-commissioner), system-ui, sans-serif;
+  --font-label: var(--font-commissioner), system-ui, sans-serif;
+  --font-mono: var(--font-commissioner), monospace;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #17243B;
+  font-family: var(--font-commissioner), system-ui, sans-serif;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7FAFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ==========================================================================
+   Healora Motion System — Calm, Editorial, Hardware-Accelerated
+   ========================================================================== */
+
+:root {
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hero Entrance Keyframes */
+@keyframes heroFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroImageReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes headerEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes assistantEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-down {
+  opacity: 0;
+  animation: heroFadeDown 0.7s var(--ease-editorial) forwards;
+}
+
+.animate-hero-up {
+  opacity: 0;
+  animation: heroFadeUp 0.7s var(--ease-editorial) forwards;
+}
+
+.animate-hero-image {
+  opacity: 0;
+  animation: heroImageReveal 0.9s var(--ease-editorial) forwards;
+}
+
+.animate-header-entrance {
+  animation: headerEntrance 0.55s var(--ease-editorial) forwards;
+}
+
+.animate-assistant-entrance {
+  opacity: 0;
+  animation: assistantEntrance 0.6s var(--ease-editorial) 0.75s forwards;
+}
+
+/* Scroll-triggered Reveal States */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s var(--ease-editorial),
+    transform 0.65s var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-22px);
+  transition:
+    opacity 0.7s var(--ease-editorial),
+    transform 0.7s var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(22px);
+  transition:
+    opacity 0.7s var(--ease-editorial),
+    transform 0.7s var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal-none {
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-editorial);
+  will-change: opacity;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Navigation Link Animated Underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #12BBD6;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-hero-down,
+  .animate-hero-up,
+  .animate-hero-image,
+  .animate-header-entrance,
+  .animate-assistant-entrance {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-none {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
